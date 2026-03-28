@@ -1,0 +1,32 @@
+CITIES
+Delhi
+Mumbai
+Dubai
+London
+New York
+Tokyo
+Singapore
+Paris
+Sydney
+Toronto
+Berlin
+ROUTES
+Delhi,Dubai,2194,180,195
+Delhi,Singapore,4152,300,330
+Delhi,London,6740,550,510
+Mumbai,Dubai,1939,160,180
+Mumbai,London,7194,520,540
+Dubai,London,5500,400,420
+Dubai,New York,11020,750,810
+Dubai,Tokyo,7960,620,600
+London,New York,5570,450,420
+London,Paris,340,80,75
+London,Toronto,5726,500,480
+New York,Toronto,551,150,100
+New York,Tokyo,10836,700,780
+Singapore,Tokyo,5313,400,390
+Singapore,Sydney,6310,450,450
+Tokyo,Sydney,7823,580,570
+Paris,New York,5837,470,450
+Toronto,London,5726,510,490
+Berlin,Paris,878,120,105

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flight Route Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="tag">Algorithm Visual Demo</p>
+        <h1>Flight Route Planner</h1>
+        <p class="subtitle">
+          Compare cheapest path (Bellman-Ford) and fewest-stop path (BFS) on the
+          same network.
+        </p>
+      </header>
+
+      <section class="panel controls">
+        <div class="field">
+          <label for="source">Source City</label>
+          <select id="source"></select>
+        </div>
+        <div class="field">
+          <label for="destination">Destination City</label>
+          <select id="destination"></select>
+        </div>
+        <div class="actions">
+          <button id="btnCheapest">Find Cheapest Route</button>
+          <button id="btnFewest" class="secondary">Find Fewest Stops</button>
+        </div>
+      </section>
+
+      <section class="panel result" id="resultPanel">
+        <h2>Result</h2>
+        <p class="muted">Pick source and destination, then run an algorithm.</p>
+      </section>
+
+      <section class="panel manage">
+        <div class="manage-grid">
+          <form id="addCityForm" class="manage-card">
+            <h3>Add City</h3>
+            <div class="field">
+              <label for="newCityName">City Name</label>
+              <input
+                id="newCityName"
+                type="text"
+                placeholder="e.g. Berlin"
+                required
+              />
+            </div>
+            <button type="submit">Add City</button>
+          </form>
+
+          <form id="removeCityForm" class="manage-card">
+            <h3>Remove City</h3>
+            <div class="field">
+              <label for="removeCityName">City</label>
+              <select id="removeCityName"></select>
+            </div>
+            <button type="submit" class="warn">Remove City</button>
+          </form>
+
+          <form id="addRouteForm" class="manage-card">
+            <h3>Add Route</h3>
+            <div class="field">
+              <label for="routeFrom">From</label>
+              <select id="routeFrom"></select>
+            </div>
+            <div class="field">
+              <label for="routeTo">To</label>
+              <select id="routeTo"></select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="routeDistance">Distance (km)</label>
+                <input id="routeDistance" type="number" min="1" required />
+              </div>
+              <div class="field">
+                <label for="routeCost">Cost (USD)</label>
+                <input id="routeCost" type="number" min="1" required />
+              </div>
+              <div class="field">
+                <label for="routeDuration">Duration (min)</label>
+                <input id="routeDuration" type="number" min="1" required />
+              </div>
+            </div>
+            <button type="submit" class="secondary">Add Route</button>
+          </form>
+
+          <form id="removeRouteForm" class="manage-card">
+            <h3>Remove Route</h3>
+            <div class="field">
+              <label for="removeRouteFrom">From</label>
+              <select id="removeRouteFrom"></select>
+            </div>
+            <div class="field">
+              <label for="removeRouteTo">To</label>
+              <select id="removeRouteTo"></select>
+            </div>
+            <button type="submit" class="warn">Remove Route</button>
+          </form>
+        </div>
+
+        <div class="storage-actions">
+          <button id="btnSaveFile" type="button" class="ghost">
+            Save Graph to File
+          </button>
+          <label class="file-label" for="loadGraphFile"
+            >Load Graph from File</label
+          >
+          <input
+            id="loadGraphFile"
+            type="file"
+            accept="application/json,.json"
+          />
+        </div>
+        <p id="manageFeedback" class="muted"></p>
+      </section>
+
+      <section class="panel viz">
+        <div class="routes-head">
+          <h2>Network Visualization</h2>
+          <button id="btnRefreshViz" type="button" class="ghost">
+            Refresh Map
+          </button>
+        </div>
+        <div class="viz-wrap">
+          <svg
+            id="graphSvg"
+            viewBox="0 0 980 520"
+            role="img"
+            aria-label="Flight network graph"
+          ></svg>
+        </div>
+      </section>
+
+      <section class="panel routes">
+        <div class="routes-head">
+          <h2>All Routes</h2>
+          <button id="btnRefresh" class="ghost">Refresh Table</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>From</th>
+                <th>To</th>
+                <th>Distance (km)</th>
+                <th>Cost (USD)</th>
+                <th>Duration (min)</th>
+              </tr>
+            </thead>
+            <tbody id="routesBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
